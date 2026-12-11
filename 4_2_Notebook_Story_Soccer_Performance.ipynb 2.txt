@@ -1,0 +1,314 @@
+{
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "id": "e6d50ec1",
+   "metadata": {},
+   "source": [
+    "# The Story Behind Soccer Performance\n",
+    "### How simple data can help a team improve\n",
+    "\n",
+    "Soccer is often described as a game of talent, teamwork, and hard work. But numbers can also tell an important story. In this notebook, I will follow a fictional soccer team through five matches and use Python to understand its attacking performance.\n",
+    "\n",
+    "*Note: The match statistics in this notebook are fictional and are used only to demonstrate basic data analysis.*"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "f1b71c97",
+   "metadata": {},
+   "source": [
+    "## 1. The question: are we creating enough chances?\n",
+    "\n",
+    "A team can work hard and still struggle to score. Before making a decision, a coach needs to understand what is happening. I will focus on three simple questions:\n",
+    "\n",
+    "- How many shots does the team take?\n",
+    "- How many goals does it score?\n",
+    "- What percentage of its shots become goals?"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "7bee0007",
+   "metadata": {},
+   "source": [
+    "## 2. A look at the field\n",
+    "\n",
+    "The field is where every attacking opportunity begins. The image below gives a visual reference for the space players use to create chances.\n",
+    "\n",
+    "![Soccer field diagram](https://commons.wikimedia.org/wiki/Special:FilePath/Soccer_Field_and_translation.jpg)\n",
+    "\n",
+    "For the official Laws of the Game, see [The IFAB – Laws of the Game](https://www.theifab.com/laws/latest/)."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 1,
+   "id": "dab9ac8b",
+   "metadata": {
+    "execution": {
+     "iopub.execute_input": "2026-12-11T01:15:39.256270Z",
+     "iopub.status.busy": "2026-12-11T01:15:39.256145Z",
+     "iopub.status.idle": "2026-12-11T01:15:39.260336Z",
+     "shell.execute_reply": "2026-12-11T01:15:39.259822Z"
+    }
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Matches: 5\n",
+      "Shots in each match: [10, 14, 8, 16, 12]\n",
+      "Goals in each match: [1, 2, 0, 3, 1]\n"
+     ]
+    }
+   ],
+   "source": [
+    "# First, create a small dataset for five fictional matches.\n",
+    "matches = [\"Match 1\", \"Match 2\", \"Match 3\", \"Match 4\", \"Match 5\"]\n",
+    "shots = [10, 14, 8, 16, 12]\n",
+    "goals = [1, 2, 0, 3, 1]\n",
+    "\n",
+    "print(\"Matches:\", len(matches))\n",
+    "print(\"Shots in each match:\", shots)\n",
+    "print(\"Goals in each match:\", goals)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "5302c1d6",
+   "metadata": {},
+   "source": [
+    "## 3. The first numbers: total shots and goals\n",
+    "\n",
+    "Now that the information is organized, Python can add the numbers for us. This gives us a quick overview of the team's attacking output across all five matches."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 2,
+   "id": "57dfe09e",
+   "metadata": {
+    "execution": {
+     "iopub.execute_input": "2026-12-11T01:15:39.261564Z",
+     "iopub.status.busy": "2026-12-11T01:15:39.261443Z",
+     "iopub.status.idle": "2026-12-11T01:15:39.264147Z",
+     "shell.execute_reply": "2026-12-11T01:15:39.263550Z"
+    }
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Total shots: 60\n",
+      "Total goals: 7\n"
+     ]
+    }
+   ],
+   "source": [
+    "total_shots = sum(shots)\n",
+    "total_goals = sum(goals)\n",
+    "\n",
+    "print(\"Total shots:\", total_shots)\n",
+    "print(\"Total goals:\", total_goals)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "4270fa93",
+   "metadata": {},
+   "source": [
+    "## 4. Looking beyond the totals\n",
+    "\n",
+    "A team that takes many shots does not automatically score many goals. A useful measure is the **shot conversion rate**: the number of goals divided by the number of shots, multiplied by 100."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 3,
+   "id": "627f05e2",
+   "metadata": {
+    "execution": {
+     "iopub.execute_input": "2026-12-11T01:15:39.265204Z",
+     "iopub.status.busy": "2026-12-11T01:15:39.265096Z",
+     "iopub.status.idle": "2026-12-11T01:15:39.267878Z",
+     "shell.execute_reply": "2026-12-11T01:15:39.267443Z"
+    }
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Shot conversion rate: 11.7 %\n",
+      "Average shots per match: 12.0\n",
+      "Average goals per match: 1.4\n"
+     ]
+    }
+   ],
+   "source": [
+    "conversion_rate = (total_goals / total_shots) * 100\n",
+    "average_shots = total_shots / len(matches)\n",
+    "average_goals = total_goals / len(matches)\n",
+    "\n",
+    "print(\"Shot conversion rate:\", round(conversion_rate, 1), \"%\")\n",
+    "print(\"Average shots per match:\", round(average_shots, 1))\n",
+    "print(\"Average goals per match:\", round(average_goals, 1))"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "dcaedc70",
+   "metadata": {},
+   "source": [
+    "## 5. Which match was the strongest?\n",
+    "\n",
+    "The totals tell us about the whole period, but each match is different. Let's compare the goals scored in each match and identify the match with the highest number of goals."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 4,
+   "id": "dba2dce6",
+   "metadata": {
+    "execution": {
+     "iopub.execute_input": "2026-12-11T01:15:39.268980Z",
+     "iopub.status.busy": "2026-12-11T01:15:39.268884Z",
+     "iopub.status.idle": "2026-12-11T01:15:39.271749Z",
+     "shell.execute_reply": "2026-12-11T01:15:39.271329Z"
+    }
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Match 1 — 1 goal(s) from 10 shots\n",
+      "Match 2 — 2 goal(s) from 14 shots\n",
+      "Match 3 — 0 goal(s) from 8 shots\n",
+      "Match 4 — 3 goal(s) from 16 shots\n",
+      "Match 5 — 1 goal(s) from 12 shots\n",
+      "\n",
+      "Best attacking result: Match 4\n",
+      "Goals scored: 3\n"
+     ]
+    }
+   ],
+   "source": [
+    "for i in range(len(matches)):\n",
+    "    print(matches[i], \"—\", goals[i], \"goal(s) from\", shots[i], \"shots\")\n",
+    "\n",
+    "best_match_index = goals.index(max(goals))\n",
+    "print(\"\\nBest attacking result:\", matches[best_match_index])\n",
+    "print(\"Goals scored:\", goals[best_match_index])"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "dd7f2be0",
+   "metadata": {},
+   "source": [
+    "## 6. What do the results tell us?\n",
+    "\n",
+    "The team scored **7 goals from 60 shots** across five matches. That means its overall shot conversion rate was about **11.7%**. The strongest match in this small example was Match 4, with three goals.\n",
+    "\n",
+    "These numbers do not explain everything. They do not tell us where the shots came from, how difficult they were, or how strong the opponents were. They are a starting point for better questions, not a complete evaluation of a team."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 5,
+   "id": "d5daed57",
+   "metadata": {
+    "execution": {
+     "iopub.execute_input": "2026-12-11T01:15:39.272808Z",
+     "iopub.status.busy": "2026-12-11T01:15:39.272696Z",
+     "iopub.status.idle": "2026-12-11T01:15:39.275514Z",
+     "shell.execute_reply": "2026-12-11T01:15:39.274963Z"
+    }
+   },
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Matches analyzed: 5\n",
+      "Total shots: 60\n",
+      "Total goals: 7\n",
+      "Shots that did not result in a goal: 53\n"
+     ]
+    }
+   ],
+   "source": [
+    "# A simple check: confirm the totals and calculate the number of shots\n",
+    "# that did not become goals.\n",
+    "shots_without_goals = total_shots - total_goals\n",
+    "\n",
+    "print(\"Matches analyzed:\", len(matches))\n",
+    "print(\"Total shots:\", total_shots)\n",
+    "print(\"Total goals:\", total_goals)\n",
+    "print(\"Shots that did not result in a goal:\", shots_without_goals)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "777c9ff0",
+   "metadata": {},
+   "source": [
+    "## 7. The next step: turn information into action\n",
+    "\n",
+    "A coach could use this analysis as a reason to review finishing practice and shot selection. The next analysis could include shot location, distance from goal, assists, and whether a shot was on target.\n",
+    "\n",
+    "With more detailed data, the team could discover whether it needs to create more chances or improve the quality of the chances it already creates."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "5590df4e",
+   "metadata": {},
+   "source": [
+    "## 8. Conclusion: numbers help tell the story\n",
+    "\n",
+    "This small project shows how basic Python can turn a list of match statistics into useful information. We started with a question, organized the data, calculated totals and averages, and interpreted the results.\n",
+    "\n",
+    "The main lesson is simple: **data does not replace the coach or the players. It helps them ask better questions and make more informed decisions.**"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "01b7fc85",
+   "metadata": {},
+   "source": [
+    "## 9. Sources and note\n",
+    "\n",
+    "- [The IFAB – Laws of the Game](https://www.theifab.com/laws/latest/)\n",
+    "- [Wikimedia Commons – Soccer field image](https://commons.wikimedia.org/wiki/File:Soccer_Field_and_translation.jpg)\n",
+    "\n",
+    "The match data is fictional, created for this learning exercise. The image is hosted by Wikimedia Commons."
+   ]
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python 3",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.13.5"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}
